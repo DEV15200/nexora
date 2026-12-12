@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
+<meta name="description" content="Discover curated tech, lifestyle, fashion and home finds at NEXORA. Explore our latest collection.">
+<title>NEXORA — Beyond Ordinary Shopping</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#09090f;
+  --surface:#11111b;
+  --surface2:#171725;
+  --purple:#9b70ff;
+  --cyan:#64e6ed;
+  --text:#f7f5ff;
+  --muted:#88889c;
+  --border:rgba(255,255,255,.09);
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--purple);color:white}
+.container{width:min(1200px,92%);margin:auto}
+.muted{color:var(--muted)}
+.gradient{
+  background:linear-gradient(100deg,#a77bff,#6de9ee);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+
+/* NAVBAR */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(9,9,15,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
+}
+.logo{
+  font:700 27px 'Space Grotesk',sans-serif;
+  letter-spacing:-1.5px
+}
+.logo span{color:var(--purple)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{font-size:13px;color:#c6c4d1;transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{
+  width:41px;height:41px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);color:white;
+  font-size:17px;position:relative;transition:.2s
+}
+.icon-btn:hover{border-color:var(--purple);color:var(--cyan)}
+.count{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--purple);color:white;border-radius:20px;
+  min-width:17px;height:17px;padding:0 4px;
+  font-size:10px;display:grid;place-items:center
+}
+.mobile-menu{display:none}
+
+/* HERO */
+.hero{
+  min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:35px;padding:70px 0 85px;
+  position:relative
+}
+.hero:before{
+  content:"";position:absolute;width:450px;height:450px;
+  background:#7b43ff;filter:blur(170px);opacity:.18;
+  top:30px;right:5%;pointer-events:none
+}
+.eyebrow{
+  display:inline-flex;gap:9px;align-items:center;
+  border:1px solid rgba(155,112,255,.35);
+  padding:8px 13px;border-radius:30px;
+  color:#c9adff;font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:25px
+}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;
+box-shadow:0 0 12px var(--cyan)}
+.hero h1{
+  font:700 clamp(45px,6.4vw,79px)/1.04 'Space Grotesk',sans-serif;
+  letter-spacing:-4px;margin-bottom:22px
+}
+.hero p{max-width:460px;color:var(--muted);line-height:1.8;font-size:15px}
+.hero-buttons{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{
+  border:0;padding:14px 22px;border-radius:11px;
+  font-weight:700;font-size:13px;transition:.25s
+}
+.btn-primary{
+  color:white;background:linear-gradient(110deg,#9060f5,#6b4ae7);
+  box-shadow:0 8px 30px #8a55f644
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #8a55f666}
+.btn-outline{background:transparent;color:white;border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--cyan)}
+.hero-visual{position:relative;min-height:390px;display:grid;place-items:center}
+.orbit{
+  width:min(380px,90%);aspect-ratio:1;border:1px solid #9875ff44;
+  border-radius:50%;display:grid;place-items:center;position:relative;
+  background:radial-gradient(circle,#6d48bd25,transparent 67%);
+  animation:float 6s ease-in-out infinite
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;inset:13%;border:1px solid #64e6ed33;
+  border-radius:50%;transform:rotateX(65deg)
+}
+.orbit:after{inset:0;transform:rotateY(65deg)}
+.hero-product{
+  width:70%;height:70%;border-radius:30px;
+  background:linear-gradient(145deg,#26223c,#11111b 65%);
+  border:1px solid #ffffff18;display:grid;place-items:center;
+  font-size:120px;box-shadow:0 20px 80px #0008;
+  z-index:2
+}
+.float-tag{
+  position:absolute;padding:12px 16px;border:1px solid var(--border);
+  background:#171725dd;backdrop-filter:blur(10px);
+  border-radius:12px;font-size:11px;z-index:3
+}
+.tag-one{top:18%;right:-2%}
+.tag-two{bottom:15%;left:-2%}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* PROMISE STRIP */
+.benefits{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);margin:0 auto 85px;padding:23px 12px;
+  gap:12px
+}
+.benefit{text-align:center;font-size:12px}
+.benefit strong{display:block;margin-bottom:6px;font-size:13px}
+.benefit span{color:var(--muted)}
+
+/* SECTION */
+.section{padding:35px 0 75px}
+.section-heading{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:30px
+}
+.section-heading h2{
+  font:700 clamp(27px,4vw,39px) 'Space Grotesk',sans-serif;
+  letter-spacing:-1.5px
+}
+.section-heading p{color:var(--muted);font-size:13px;margin-top:7px}
+.text-link{color:var(--cyan);font-size:12px}
+
+/* CATEGORIES */
+.categories{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px
+}
+.category{
+  min-height:150px;border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;
+  background:linear-gradient(140deg,var(--surface2),#101019);
+  transition:.3s;cursor:pointer;position:relative;overflow:hidden
+}
+.category:hover{
+  transform:translateY(-5px);border-color:var(--purple)
+}
+.category .emoji{font-size:36px;display:block;margin-bottom:15px}
+.category strong{font-size:15px}
+.category small{display:block;color:var(--muted);margin-top:5px}
+.category:after{
+  content:"";position:absolute;width:90px;height:90px;
+  background:var(--purple);filter:blur(70px);opacity:.2;right:0;bottom:0
+}
+
+/* PRODUCT FILTERS */
+.toolbar{
+  display:flex;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:25px
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);padding:9px 15px;border-radius:30px;
+  font-size:12px;transition:.2s
+}
+.filter.active,.filter:hover{
+  background:#8d65ed22;color:#cbb3ff;border-color:var(--purple)
+}
+.search-sort{display:flex;gap:8px}
+.search-box,.sort-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;color:white;padding:10px 13px;outline:none;
+  font-size:12px;min-width:0
+}
+.search-box{width:190px}
+.search-box:focus,.sort-box:focus{border-color:var(--purple)}
+.sort-box option{background:#171725}
+.product-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px
+}
+.product-card{
+  cursor:pointer;
+  border:1px solid var(--border);border-radius:17px;
+  overflow:hidden;background:var(--surface);
+  transition:.3s;position:relative
+}
+.product-card:hover{
+  transform:translateY(-6px);border-color:#9570d966;
+  box-shadow:0 15px 40px #0005
+}
+.product-image{
+  height:205px;display:grid;place-items:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,var(--glow),#171725 70%)
+}
+.product-image .product-emoji{
+  font-size:82px;transition:.4s;
+  filter:drop-shadow(0 15px 15px #0007)
+}
+.product-card:hover .product-emoji{transform:scale(1.13) rotate(-5deg)}
+.product-badge{
+  position:absolute;top:12px;left:12px;
+  padding:6px 9px;border-radius:6px;background:#9c70ff;
+  font-size:9px;font-weight:700;text-transform:uppercase
+}
+.wish-btn{
+  position:absolute;top:11px;right:11px;
+  border:0;width:33px;height:33px;border-radius:50%;
+  background:#11111bcc;color:white;font-size:16px
+}
+.wish-btn.liked{color:#ff628c}
+.product-info{padding:16px}
+.product-category{color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.product-name{font-size:14px;font-weight:700;margin:8px 0}
+.rating{font-size:11px;color:#f9c96a}
+.product-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:14px;gap:5px
+}
+.price{font-weight:700;font-size:16px}
+.old-price{color:var(--muted);font-size:11px;text-decoration:line-through;margin-left:5px}
+.add-btn{
+  background:#8d65ed24;border:1px solid #9b70ff66;color:#d5c3ff;
+  border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700
+}
+.add-btn:hover{background:var(--purple);color:white}
+.no-results{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+
+/* PROMO */
+.promo{
+  background:linear-gradient(115deg,#35205e,#171b39 70%,#123b48);
+  border:1px solid #aa89ff33;border-radius:25px;
+  padding:45px;display:flex;align-items:center;justify-content:space-between;
+  gap:20px;overflow:hidden;margin:25px 0 75px
+}
+.promo h2{font:700 clamp(25px,4vw,40px) 'Space Grotesk';margin:12px 0}
+.promo p{font-size:13px;color:#c1bfd5;line-height:1.7}
+.promo-art{font-size:100px;filter:drop-shadow(0 10px 25px #0008)}
+
+/* NEWSLETTER */
+.newsletter{
+  padding:55px 20px;text-align:center;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:23px;margin-bottom:75px
+}
+.newsletter h2{font:700 32px 'Space Grotesk';margin-bottom:12px}
+.newsletter p{font-size:13px;color:var(--muted);margin-bottom:22px}
+.newsletter form{display:flex;max-width:440px;margin:auto;gap:9px}
+.newsletter input{
+  flex:1;min-width:0;background:#09090f;border:1px solid var(--border);
+  border-radius:10px;padding:13px;color:white;outline:none
+}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:35px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.footer-inner p{font-size:12px;color:var(--muted);margin-top:9px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+
+/* DRAWERS + MODALS */
+.overlay{
+  position:fixed;inset:0;background:#000a;z-index:100;
+  opacity:0;visibility:hidden;transition:.3s
+}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;right:0;top:0;height:100%;width:min(420px,100%);
+  background:#10101a;z-index:101;border-left:1px solid var(--border);
+  transform:translateX(105%);transition:.35s;
+  display:flex;flex-direction:column;padding:25px
+}
+.drawer.open{transform:translateX(0)}
+.drawer-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.drawer-header h3{font:700 23px 'Space Grotesk'}
+.close-btn{background:transparent;color:white;border:0;font-size:26px}
+.cart-items{overflow-y:auto;flex:1;padding:15px 0}
+.cart-item{
+  display:flex;align-items:center;gap:13px;
+  padding:13px 0;border-bottom:1px solid var(--border)
+}
+.cart-thumb{
+  width:65px;height:65px;display:grid;place-items:center;
+  background:var(--surface2);border-radius:12px;font-size:30px;flex-shrink:0
+}
+.cart-details{flex:1}
+.cart-details strong{font-size:12px;display:block;margin-bottom:5px}
+.cart-details small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{
+  width:24px;height:24px;border:1px solid var(--border);
+  background:var(--surface2);color:white;border-radius:6px
+}
+.remove{border:0;background:transparent;color:#ff708b;font-size:17px}
+.cart-footer{border-top:1px solid var(--border);padding-top:18px}
+.total-line{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
+.total-line.final{font-size:18px;font-weight:700;margin:18px 0}
+.cart-footer .btn{width:100%}
+.empty{text-align:center;padding:55px 10px;color:var(--muted)}
+.empty span{font-size:55px;display:block;margin-bottom:15px}
+
+.modal-wrap{
+  position:fixed;inset:0;z-index:120;background:#000c;
+  display:none;place-items:center;padding:18px
+}
+.modal-wrap.open{display:grid;z-index:9999;pointer-events:auto}
+.modal{
+  width:min(700px,100%);background:#141420;
+  border:1px solid var(--border);border-radius:20px;
+  padding:25px;position:relative;max-height:90vh;overflow:auto
+}
+.modal-close{position:absolute;right:17px;top:14px}
+.quick-view{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.quick-visual{
+  min-height:260px;display:grid;place-items:center;
+  background:radial-gradient(circle,#554078,#191827);
+  border-radius:15px;font-size:100px
+}
+.quick-info h2{font:700 27px 'Space Grotesk';margin:12px 0}
+.quick-info p{color:var(--muted);font-size:13px;line-height:1.7;margin:15px 0}
+.quick-info .price{font-size:24px;margin-bottom:15px}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#242239;border:1px solid #9b70ff77;
+  padding:13px 20px;border-radius:12px;font-size:12px;
+  z-index:200;opacity:0;pointer-events:none;transition:.3s
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;bottom:22px;right:20px;
+  background:var(--purple);color:white;border:0;
+  width:42px;height:42px;border-radius:50%;
+  z-index:40;display:none
+}
+.back-top.show{display:block}
+
+
+/* UPGRADE: checkout, tracking, FAQ and product imagery */
+.product-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1;transition:.4s}
+.product-image .product-emoji{position:relative;z-index:0}
+.product-image.has-photo img{z-index:2}
+.product-image .product-badge,.product-image .wish-btn{z-index:4}
+.coupon-row{display:flex;gap:8px;margin-bottom:14px}.coupon-row .search-box{flex:1;width:100%}
+.tracking-form{display:flex;gap:10px;max-width:560px;flex-wrap:wrap}
+.tracking-form .search-box{flex:1;width:auto}
+.faq-list{display:grid;gap:10px}
+.faq-list details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 19px}
+.faq-list summary{cursor:pointer;font-weight:700;font-size:13px}
+.faq-list details p{color:var(--muted);font-size:12px;line-height:1.7;margin-top:12px}
+.checkout-modal{width:min(560px,100%)}
+.checkout-form{display:grid;gap:13px}
+.checkout-form label{display:grid;gap:6px;font-size:12px;color:#d8d5e4}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;background:#09090f;border:1px solid var(--border);border-radius:9px;padding:12px;color:white;outline:none;resize:vertical}
+.checkout-form input:focus,.checkout-form textarea:focus,.checkout-form select:focus{border-color:var(--purple)}
+.checkout-form option{background:#171725}
+.checkout-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkout-summary{background:var(--surface2);padding:13px;border-radius:10px;font-size:13px;line-height:1.8}
+.checkout-form .btn{width:100%}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{min-height:510px}
+  .nav-links{gap:15px}
+}
+@media(max-width:650px){
+  .tracking-form{flex-direction:column}.checkout-row{grid-template-columns:1fr}
+  .coupon-row .search-box{min-width:0}
+  .nav{height:66px}
+  .nav-links{
+    display:none;position:absolute;top:66px;left:0;width:100%;
+    background:#10101a;padding:20px;flex-direction:column;
+    border-bottom:1px solid var(--border)
+  }
+  .nav-links.show{display:flex}
+  .mobile-menu{display:block}
+  .hero{grid-template-columns:1fr;padding:60px 0 40px;gap:15px}
+  .hero h1{letter-spacing:-2.5px}
+  .hero-visual{min-height:300px}
+  .orbit{width:280px}
+  .hero-product{font-size:90px}
+  .benefits{grid-template-columns:repeat(2,1fr);margin-bottom:50px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .product-image{height:155px}
+  .product-image .product-emoji{font-size:65px}
+  .product-info{padding:11px}
+  .product-name{font-size:12px}
+  .price{font-size:14px}
+  .add-btn{padding:8px;font-size:10px}
+  .search-sort{width:100%}
+  .search-box{flex:1;width:auto}
+  .sort-box{width:120px}
+  .promo{padding:27px;min-height:220px}
+  .promo-art{font-size:65px}
+  .newsletter h2{font-size:26px}
+  .newsletter form{flex-direction:column}
+  .quick-view{grid-template-columns:1fr}
+  .quick-visual{min-height:180px;font-size:75px}
+}
+@media(max-width:370px){
+  .product-grid{grid-template-columns:1fr}
+  .product-image{height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">NEX<span>ORA.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#shop">Shop</a>
+      <a href="#tracking">Track order</a>
+      <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="wishlistNav" title="Wishlist">♡</button>
+      <button class="icon-btn" id="cartNav" title="Shopping cart">
+        🛍 <span class="count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="container hero" id="home">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> THE NEXT GENERATION STORE</div>
+    <h1>DISCOVER<br>WHAT'S <span class="gradient">NEXT.</span></h1>
+    <p>
+      Not just products. A new way to experience shopping.
+      Explore handpicked tech, lifestyle, fashion and everyday essentials
+      designed to make life better.
+    </p>
+    <div class="hero-buttons">
+      <a href="#shop" class="btn btn-primary">EXPLORE COLLECTION ?</a>
+      <a href="#categories" class="btn btn-outline">DISCOVER MORE</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit">
+      <div class="hero-product">??</div>
+    </div>
+    <div class="float-tag tag-one">? CURATED FOR YOU</div>
+    <div class="float-tag tag-two">NEW ARRIVALS · 2026</div>
+  </div>
+</section>
+
+<section class="container benefits">
+  <div class="benefit">??<strong>Fast Delivery</strong><span>Shipping updates</span></div>
+  <div class="benefit">??<strong>Secure Shopping</strong><span>Protected checkout</span></div>
+  <div class="benefit">??<strong>Easy Returns</strong><span>Simple return policy</span></div>
+  <div class="benefit">?<strong>Curated Products</strong><span>Quality first</span></div>
+</section>
+
+<section class="container section" id="categories">
+  <div class="section-heading">
+    <div>
+      <h2>EXPLORE <span class="gradient">UNIVERSE.</span></h2>
+      <p>Find something that matches your world.</p>
+    </div>
+  </div>
+  <div class="categories">
+    <div class="category" data-category="Tech">
+      <span class="emoji">??</span>
+      <strong>Tech & Gadgets</strong>
+      <small>Upgrade your everyday</small>
+    </div>
+    <div class="category" data-category="Fashion">
+      <span class="emoji">??</span>
+      <strong>Fashion</strong>
+      <small>Wear your identity</small>
+    </div>
+    <div class="category" data-category="Lifestyle">
+      <span class="emoji">?</span>
+      <strong>Lifestyle</strong>
+      <small>Live a little better</small>
+    </div>
+    <div class="category" data-category="Home">
+      <span class="emoji">??</span>
+      <strong>Home & Living</strong>
+      <small>Make space yours</small>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="shop">
+  <div class="section-heading">
+    <div>
+      <h2>THE <span class="gradient">COLLECTION.</span></h2>
+      <p>Discover products worth talking about.</p>
+    </div>
+    <span class="text-link" id="productCount">12 PRODUCTS</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="All">All</button>
+      <button class="filter" data-filter="Tech">Tech</button>
+      <button class="filter" data-filter="Fashion">Fashion</button>
+      <button class="filter" data-filter="Lifestyle">Lifestyle</button>
+      <button class="filter" data-filter="Home">Home</button>
+      <button class="filter" data-filter="All">All products</button>
+    </div>
+    <div class="search-sort">
+      <input class="search-box" id="searchInput" placeholder="? Search products..." aria-label="Search products">
+      <select class="sort-box" id="sortSelect" aria-label="Sort products">
+        <option value="default">Sort by</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="container">
+  <div class="promo">
+    <div>
+      <div class="eyebrow">? SPECIAL COLLECTION</div>
+      <h2>UPGRADE YOUR<br><span class="gradient">EVERYDAY.</span></h2>
+      <p>Discover something new. Your next favourite product is waiting.</p>
+      <br>
+      <a href="#shop" class="btn btn-primary">SHOP NOW ?</a>
+    </div>
+    <div class="promo-art">??</div>
+  </div>
+</section>
+
+<section class="container section" id="tracking">
+  <div class="section-heading"><div><h2>TRACK YOUR <span class="gradient">ORDER.</span></h2><p>Check the demo status of an order placed in this browser.</p></div></div>
+  <form id="trackingForm" class="tracking-form"><input id="trackingCode" class="search-box" placeholder="Enter order ID (e.g. NEX-123456)" required><button class="btn btn-primary" type="submit">TRACK ORDER</button></form>
+  <p id="trackingResult" class="muted" style="font-size:13px;margin-top:14px" aria-live="polite">Demo tracking only. Real courier tracking requires a shipping-provider integration.</p>
+</section>
+<section class="container section" id="faq">
+  <div class="section-heading"><div><h2>GOOD TO <span class="gradient">KNOW.</span></h2><p>Quick answers before you shop.</p></div></div>
+  <div class="faq-list">
+    <details><summary>How long does delivery take?</summary><p>Delivery estimates depend on the supplier and destination. The live store should show a verified estimate before checkout.</p></details>
+    <details><summary>Can I return an item?</summary><p>Return eligibility and timelines must follow the final store return policy and applicable consumer law. Add your confirmed policy before launch.</p></details>
+    <details><summary>Are these product reviews real?</summary><p>No. This demo uses sample catalogue ratings. Replace them with verified customer reviews before accepting orders.</p></details>
+    <details><summary>Which payment methods are available?</summary><p>This frontend currently demonstrates checkout only. Connect a payment provider to accept UPI, cards or other payment methods securely.</p></details>
+  </div>
+</section>
+
+<section class="container newsletter" id="about">
+  <h2>STAY IN THE <span class="gradient">LOOP.</span></h2>
+  <p>Get updates about new arrivals and exclusive collections.</p>
+  <form id="newsletterForm">
+    <input type="email" placeholder="Enter your email address" required>
+    <button class="btn btn-primary" type="submit">SUBSCRIBE ?</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <a href="#" class="logo">NEX<span>ORA.</span></a>
+      <p>Beyond ordinary shopping. © <span id="year"></span> NEXORA.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="mailto:support@nexora.example">Contact</a>
+      <a href="#about">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <h3>Your Bag <span class="muted" id="drawerCount">(0)</span></h3>
+    <button class="close-btn" id="closeCart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</aside>
+
+<!-- DEMO CHECKOUT -->
+<div class="modal-wrap" id="checkoutModal">
+  <div class="modal checkout-modal">
+    <button class="close-btn modal-close" id="closeCheckout">×</button>
+    <h2 style="font:700 26px 'Space Grotesk';margin-bottom:8px">Checkout</h2>
+    <p class="muted" style="font-size:12px;margin-bottom:20px">Demo order form — no payment will be collected.</p>
+    <form id="checkoutForm" class="checkout-form">
+      <label>Full name<input name="name" autocomplete="name" required maxlength="80" placeholder="Your name"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+() -]{8,18}" placeholder="Mobile number"></label>
+      <label>Delivery address<textarea name="address" autocomplete="street-address" required rows="3" placeholder="House / street / area"></textarea></label>
+      <div class="checkout-row"><label>City<input name="city" required></label><label>PIN code<input name="pin" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6"></label></div>
+      <label>Payment preference<select name="payment"><option>Cash on Delivery (demo)</option><option>Online payment (not connected)</option></select></label>
+      <div id="checkoutSummary" class="checkout-summary"></div>
+      <button class="btn btn-primary" type="submit">PLACE DEMO ORDER</button>
+    </form>
+  </div>
+</div>
+
+<!-- QUICK VIEW -->
+<div class="modal-wrap" id="quickModal">
+  <div class="modal">
+    <button class="close-btn modal-close" id="closeQuick">×</button>
+    <div class="quick-view" id="quickContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<button class="back-top" id="backTop" aria-label="Back to top">?</button>
+
+<script>
+/* ================================
+   NEXORA - PRODUCT DATABASE
+================================ */
+
+const products = [
+  {id:1,name:"Sonic Pro Headphones",category:"Tech",price:2499,old:3499,rating:4.8,emoji:"🎧",badge:"Bestseller",glow:"#6650a0",desc:"Wireless over-ear headphones for music, work and travel.",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800"},
+  {id:2,name:"Smart Watch X",category:"Tech",price:1899,old:2699,rating:4.7,emoji:"⌚",badge:"Trending",glow:"#315b70",desc:"A clean everyday smartwatch-style accessory.",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800"},
+  {id:3,name:"RGB Gaming Mouse",category:"Tech",price:899,old:1299,rating:4.8,emoji:"🖱️",badge:"Hot",glow:"#554080",desc:"An ergonomic gaming mouse concept for a modern desk setup."},
+  {id:4,name:"Urban Street Sneakers",category:"Fashion",price:2199,old:2999,rating:4.6,emoji:"👟",badge:"Popular",glow:"#68503b",desc:"Streetwear-inspired everyday sneakers.",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"},
+  {id:5,name:"Minimal Backpack",category:"Fashion",price:1499,old:2199,rating:4.8,emoji:"🎒",badge:"New",glow:"#40545b",desc:"A minimalist backpack for daily commutes and travel.",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800"},
+  {id:6,name:"Classic Sunglasses",category:"Fashion",price:699,old:999,rating:4.5,emoji:"🕶️",badge:"Deal",glow:"#675047",desc:"A timeless accessory for everyday outfits.",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800"},
+  {id:7,name:"Aura Sunset Lamp",category:"Home",price:1199,old:1799,rating:4.7,emoji:"🌅",badge:"Social pick",glow:"#775b37",desc:"Ambient sunset-style lighting for bedrooms and creative spaces."},
+  {id:8,name:"Cloud Cushion Set",category:"Home",price:799,old:1199,rating:4.6,emoji:"🛋️",badge:"Popular",glow:"#57486a",desc:"Cosy decorative cushions for a relaxed home."},
+  {id:9,name:"Portable Blender",category:"Lifestyle",price:1399,old:1999,rating:4.7,emoji:"🥤",badge:"Trending",glow:"#406f61",desc:"A compact portable blender concept for drinks on the go."},
+  {id:10,name:"Fitness Resistance Kit",category:"Lifestyle",price:599,old:899,rating:4.5,emoji:"💪",badge:"Deal",glow:"#755050",desc:"Compact resistance accessories for home workouts."},
+  {id:11,name:"Travel Organizer",category:"Lifestyle",price:499,old:799,rating:4.7,emoji:"🧳",badge:"New",glow:"#526276",desc:"Keep travel essentials neatly organized."},
+  {id:12,name:"Wireless Desk Speaker",category:"Tech",price:1699,old:2299,rating:4.8,emoji:"🔊",badge:"Hot",glow:"#4e4b79",desc:"A compact speaker concept for a clean desk setup."},
+  {id:13,name:"Mini Thermal Printer",category:"Tech",price:1599,old:2299,rating:4.8,emoji:"🖨️",badge:"Social pick",glow:"#536a88",desc:"A pocket-size printing gadget idea for notes, labels and creative projects."},
+  {id:14,name:"Magnetic Phone Stand",category:"Tech",price:499,old:799,rating:4.7,emoji:"📱",badge:"Trending",glow:"#4b5977",desc:"A foldable magnetic-style phone stand for desks and video calls."},
+  {id:15,name:"Creator Tripod Kit",category:"Tech",price:1299,old:1899,rating:4.6,emoji:"📸",badge:"Creator pick",glow:"#68547d",desc:"A compact tripod and phone-mount kit for content creation."},
+  {id:16,name:"Mini Projector",category:"Tech",price:4999,old:6499,rating:4.6,emoji:"📽️",badge:"Popular",glow:"#4c477d",desc:"A portable projector product concept for movie nights."},
+  {id:17,name:"Insulated Tumbler",category:"Lifestyle",price:899,old:1299,rating:4.8,emoji:"🥤",badge:"Social pick",glow:"#47766c",desc:"A reusable insulated tumbler for everyday hydration.",image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800"},
+  {id:18,name:"Electric Cleaning Brush",category:"Home",price:1499,old:2199,rating:4.5,emoji:"🧽",badge:"Problem solver",glow:"#526c66",desc:"A powered cleaning-brush concept for household cleaning tasks."},
+  {id:19,name:"LED Makeup Mirror",category:"Lifestyle",price:1099,old:1599,rating:4.6,emoji:"🪞",badge:"Trending",glow:"#765b72",desc:"A compact illuminated mirror for a beauty or dressing table."},
+  {id:20,name:"Pet Grooming Glove",category:"Lifestyle",price:399,old:699,rating:4.7,emoji:"🐾",badge:"New",glow:"#675b4a",desc:"A grooming accessory concept for everyday pet care."},
+  {id:21,name:"Mini Steam Iron",category:"Lifestyle",price:1299,old:1799,rating:4.7,emoji:"♨️",badge:"Social trend watch",glow:"#526b87",desc:"A compact travel-friendly garment steamer concept for quick touch-ups."},
+  {id:22,name:"Manual Vegetable Chopper",category:"Home",price:499,old:799,rating:4.8,emoji:"🥕",badge:"Viral gadget watch",glow:"#58704b",desc:"A manual kitchen chopper designed to speed up everyday prep."},
+  {id:23,name:"Car Aroma Diffuser",category:"Lifestyle",price:699,old:999,rating:4.6,emoji:"🚗",badge:"Rising interest",glow:"#4c6572",desc:"A compact car fragrance accessory for a more pleasant cabin."},
+  {id:24,name:"Rechargeable Desk Fan",category:"Tech",price:899,old:1299,rating:4.6,emoji:"🪭",badge:"Gadget pick",glow:"#456c75",desc:"A portable rechargeable fan for desks and small spaces."},
+  {id:25,name:"Pet Hair Remover Roller",category:"Home",price:399,old:599,rating:4.8,emoji:"🐈",badge:"Problem solver",glow:"#655a49",desc:"A reusable roller concept for lifting pet hair from fabric surfaces."},
+  {id:26,name:"3D Fidget Spinner",category:"Lifestyle",price:299,old:499,rating:4.7,emoji:"🌀",badge:"Social trend watch",glow:"#554b80",desc:"A tactile desk toy and giftable fidget accessory."}
+];
+
+let activeFilter = "All";
+let wishlistMode = false;
+let appliedCoupon = "";
+const FREE_SHIPPING = 1999;
+const orders = JSON.parse(localStorage.getItem("nexora-orders") || "[]");
+let searchText = "";
+let sortMode = "default";
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)) ?? fallback}catch{return fallback}}
+let cart = readStore("nexora-cart",[]).filter(x=>products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0);
+let wishlist = readStore("nexora-wishlist",[]).filter(id=>products.some(p=>p.id===id));
+
+const $ = id => document.getElementById(id);
+const money = value => "₹" + value.toLocaleString("en-IN");
+
+/* ================================
+   PRODUCT RENDERING
+================================ */
+
+function getVisibleProducts(){
+  let list = products.filter(p => {
+    const matchCategory = activeFilter === "All" || p.category === activeFilter;
+    const matchSearch = (p.name + " " + p.category).toLowerCase().includes(searchText);
+    return matchCategory && matchSearch;
+  });
+
+  if(sortMode === "low") list.sort((a,b)=>a.price-b.price);
+  if(sortMode === "high") list.sort((a,b)=>b.price-a.price);
+  if(sortMode === "rating") list.sort((a,b)=>b.rating-a.rating);
+
+  return list;
+}
+
+function renderProducts(){
+  const list = wishlistMode ? getVisibleProducts().filter(p=>wishlist.includes(p.id)) : getVisibleProducts();
+  $("productCount").textContent = list.length + " PRODUCTS";
+
+  if(!list.length){
+    $("productGrid").innerHTML = '<div class="no-results">??<br><br>No products found. Try another search.</div>';
+    return;
+  }
+
+  $("productGrid").innerHTML = list.map(p => `
+    <article class="product-card" data-product-card="${p.id}" tabindex="0" role="button" aria-label="View ${p.name} details">
+      <div class="product-image" style="--glow:${p.glow}">
+        <span class="product-badge">${p.badge}</span>
+        <button class="wish-btn ${wishlist.includes(p.id)?"liked":""}"
+          onclick="toggleWish(${p.id})" aria-label="Add to wishlist">
+          ${wishlist.includes(p.id)?"?":"?"}
+        </button>
+        <span class="product-emoji">${p.emoji}</span>
+        ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove()">` : ""}
+      </div>
+      <div class="product-info">
+        <span class="product-category">${p.category}</span>
+        <h3 class="product-name">${p.name}</h3>
+        <div class="rating">? ${p.rating} <span class="muted">· Demo rating</span></div>
+        <div class="product-bottom">
+          <div>
+            <span class="price">${money(p.price)}</span>
+            <span class="old-price">${money(p.old)}</span>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">+ ADD</button>
+        </div>
+        <button type="button" data-quick-view="${p.id}" onclick="quickView(${p.id})" style="margin-top:12px;background:none;border:0;color:var(--muted);font-size:11px">
+          QUICK VIEW ?
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+// Reliable product-card interaction: open details on card/image/name click.
+// Buttons inside the card (wishlist and add-to-cart) keep their own actions.
+$("productGrid").addEventListener("click", e => {
+  if (e.target.closest("button")) return;
+  const card = e.target.closest("[data-product-card]");
+  if (card) quickView(Number(card.dataset.productCard));
+});
+$("productGrid").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  if (e.target.closest("button")) return;
+  const card = e.target.closest("[data-product-card]");
+  if (card) { e.preventDefault(); quickView(Number(card.dataset.productCard)); }
+});
+
+/* ================================
+   CATEGORY & SEARCH
+================================ */
+
+$("filters").addEventListener("click",e=>{
+  const button = e.target.closest("[data-filter]");
+  if(!button)return;
+  activeFilter = button.dataset.filter;
+  wishlistMode = false;
+  $("wishlistNav").style.color = "white";
+  updateFilters();
+});
+
+document.querySelectorAll(".category").forEach(card=>{
+  card.addEventListener("click",()=>{
+    activeFilter = card.dataset.category;
+    wishlistMode = false;
+    updateFilters();
+    $("shop").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+function updateFilters(){
+  document.querySelectorAll(".filter").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.filter===activeFilter);
+  });
+  renderProducts();
+}
+
+$("searchInput").addEventListener("input",e=>{
+  searchText = e.target.value.toLowerCase().trim();
+  renderProducts();
+});
+
+$("sortSelect").addEventListener("change",e=>{
+  sortMode = e.target.value;
+  renderProducts();
+});
+
+/* ================================
+   CART SYSTEM
+================================ */
+
+function saveCart(){
+  localStorage.setItem("nexora-cart",JSON.stringify(cart));
+  renderCart();
+}
+
+function addToCart(id){
+  const item = cart.find(x=>x.id===id);
+  if(item)item.qty++;
+  else cart.push({id,qty:1});
+  saveCart();
+  showToast("? Product added to your bag");
+}
+
+function changeQty(id,change){
+  const item = cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty += change;
+  if(item.qty<=0)cart = cart.filter(x=>x.id!==id);
+  saveCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(x=>x.id!==id);
+  saveCart();
+  showToast("Product removed");
+}
+
+function renderCart(){
+  const totalQty = cart.reduce((sum,x)=>sum+x.qty,0);
+  const subtotal = cart.reduce((sum,x)=>{
+    const p=products.find(p=>p.id===x.id);
+    return sum+(p?p.price*x.qty:0);
+  },0);
+
+  $("cartCount").textContent=totalQty;
+  $("drawerCount").textContent="("+totalQty+")";
+
+  if(!cart.length){
+    $("cartItems").innerHTML='<div class="empty"><span>???</span>Your bag is empty.<br>Discover something amazing!</div>';
+    $("cartFooter").innerHTML='<button class="btn btn-primary" onclick="closeCart()">EXPLORE PRODUCTS</button>';
+    return;
+  }
+
+  $("cartItems").innerHTML=cart.map(item=>{
+    const p=products.find(x=>x.id===item.id);
+    if(!p)return "";
+    return `
+      <div class="cart-item">
+        <div class="cart-thumb">${p.emoji}</div>
+        <div class="cart-details">
+          <strong>${p.name}</strong>
+          <small>${money(p.price)}</small>
+          <div class="qty">
+            <button onclick="changeQty(${p.id},-1)">-</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${p.id},1)">+</button>
+          </div>
+        </div>
+        <button class="remove" onclick="removeFromCart(${p.id})" aria-label="Remove item">×</button>
+      </div>`;
+  }).join("");
+
+  const discount = appliedCoupon === "NEXORA10" ? Math.round(subtotal * .10) : 0;
+  const shipping = subtotal - discount >= FREE_SHIPPING ? 0 : 99;
+  const total = Math.max(0,subtotal - discount) + shipping;
+  $("cartFooter").innerHTML=`
+    <div class="coupon-row"><input id="couponInput" class="search-box" placeholder="Coupon code" value="${appliedCoupon}"><button class="add-btn" onclick="applyCoupon()">APPLY</button></div>
+    <div class="total-line"><span class="muted">Subtotal</span><span>${money(subtotal)}</span></div>
+    <div class="total-line"><span class="muted">Discount</span><span>−${money(discount)}</span></div>
+    <div class="total-line"><span class="muted">Shipping</span><span>${shipping===0?"FREE":money(shipping)}</span></div>
+    <div class="total-line final"><span>Total</span><span>${money(total)}</span></div>
+    <p style="font-size:10px;color:var(--muted);margin-bottom:12px">${subtotal-discount>=FREE_SHIPPING?"You unlocked free shipping.":`Add ${money(FREE_SHIPPING-(subtotal-discount))} more for free shipping.`}</p>
+    <button class="btn btn-primary" onclick="demoCheckout()">PROCEED TO CHECKOUT →</button>
+    <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:12px">Demo checkout · No real payment is processed</p>
+  `;
+}
+
+function openCart(){
+  $("overlay").classList.add("open");
+  $("cartDrawer").classList.add("open");
+}
+function closeCart(){
+  $("overlay").classList.remove("open");
+  $("cartDrawer").classList.remove("open");
+}
+$("cartNav").addEventListener("click",openCart);
+$("closeCart").addEventListener("click",closeCart);
+$("overlay").addEventListener("click",closeCart);
+
+function applyCoupon(){
+  const value = ($("couponInput")?.value || "").trim().toUpperCase();
+  if(value === "NEXORA10") { appliedCoupon = value; showToast("10% demo discount applied"); }
+  else { appliedCoupon = ""; showToast("Invalid code. Try NEXORA10"); }
+  renderCart();
+}
+function demoCheckout(){
+  if(!cart.length){showToast("Your bag is empty");return;}
+  const subtotal = cart.reduce((sum,x)=>sum+products.find(p=>p.id===x.id).price*x.qty,0);
+  const discount = appliedCoupon === "NEXORA10" ? Math.round(subtotal*.10) : 0;
+  const shipping = subtotal-discount >= FREE_SHIPPING ? 0 : 99;
+  $("checkoutSummary").innerHTML = `<div>Subtotal: <strong>${money(subtotal)}</strong></div><div>Discount: <strong>−${money(discount)}</strong></div><div>Shipping: <strong>${shipping===0?"FREE":money(shipping)}</strong></div><div style="font-size:17px;margin-top:5px">Total: <strong>${money(subtotal-discount+shipping)}</strong></div>`;
+  $("checkoutModal").classList.add("open");
+}
+
+/* ================================
+   WISHLIST
+================================ */
+
+function saveWishlist(){
+  localStorage.setItem("nexora-wishlist",JSON.stringify(wishlist));
+  renderProducts();
+}
+
+function toggleWish(id){
+  if(wishlist.includes(id)){
+    wishlist=wishlist.filter(x=>x!==id);
+    showToast("Removed from wishlist");
+  }else{
+    wishlist.push(id);
+    showToast("? Added to wishlist");
+  }
+  saveWishlist();
+}
+
+$("wishlistNav").addEventListener("click",()=>{
+  wishlistMode = !wishlistMode;
+  activeFilter = "All";
+  searchText = "";
+  $("searchInput").value = "";
+  $("wishlistNav").style.color = wishlistMode ? "#ff628c" : "white";
+  renderProducts();
+  $("productCount").textContent = wishlistMode ? wishlist.length + " SAVED ITEMS" : products.length + " PRODUCTS";
+  if(wishlistMode) showToast("Showing your saved products");
+  $("shop").scrollIntoView({behavior:"smooth"});
+});
+
+/* ================================
+   QUICK VIEW
+================================ */
+
+function quickView(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+
+  $("quickContent").innerHTML=`
+    <div class="quick-visual">${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;max-height:280px;object-fit:cover;border-radius:15px" onerror="this.remove()">` : p.emoji}</div>
+    <div class="quick-info">
+      <span class="product-category">${p.category} / NEXORA COLLECTION</span>
+      <h2>${p.name}</h2>
+      <div class="rating">? ${p.rating} <span class="muted">Customer rating (demo)</span></div>
+      <p>${p.desc}</p>
+      <div class="price">${money(p.price)} <span class="old-price">${money(p.old)}</span></div>
+      <button class="btn btn-primary" onclick="addToCart(${p.id});closeQuick()">ADD TO BAG ?</button>
+    </div>
+  `;
+  const modal = $("quickModal");
+  if (!modal) { showToast("Product details could not load. Please refresh the page."); return; }
+  modal.classList.add("open");
+}
+window.quickView = quickView;
+
+function closeQuick(){
+  $("quickModal").classList.remove("open");
+}
+$("closeQuick").addEventListener("click",closeQuick);
+$("quickModal").addEventListener("click",e=>{
+  if(e.target===$("quickModal"))closeQuick();
+});
+
+/* ================================
+   NEWSLETTER & TOAST
+================================ */
+
+$("newsletterForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  showToast("Thanks for your interest in NEXORA!");
+  e.target.reset();
+});
+
+let toastTimer;
+function showToast(message){
+  $("toast").textContent=message;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2600);
+}
+
+/* ================================
+   MOBILE NAV & BACK TO TOP
+================================ */
+
+$("menuBtn").addEventListener("click",()=>{
+  $("navLinks").classList.toggle("show");
+});
+
+$("navLinks").querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>$("navLinks").classList.remove("show"));
+});
+
+window.addEventListener("scroll",()=>{
+  $("backTop").classList.toggle("show",window.scrollY>450);
+});
+
+$("backTop").addEventListener("click",()=>{
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+
+$("closeCheckout").addEventListener("click",()=>$("checkoutModal").classList.remove("open"));
+$("checkoutModal").addEventListener("click",e=>{if(e.target===$("checkoutModal"))$("checkoutModal").classList.remove("open")});
+$("checkoutForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!e.target.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  const orderId = "NEX-" + Math.floor(100000 + Math.random()*900000);
+  const items = cart.map(x=>({id:x.id,qty:x.qty}));
+  const subtotal = cart.reduce((sum,x)=>sum+products.find(p=>p.id===x.id).price*x.qty,0);
+  const discount = appliedCoupon === "NEXORA10" ? Math.round(subtotal*.10) : 0;
+  const shipping = subtotal-discount >= FREE_SHIPPING ? 0 : 99;
+  const order = {id:orderId,items,total:subtotal-discount+shipping,status:"Order received (demo)",createdAt:new Date().toISOString(),customer:{name:data.name,email:data.email,phone:data.phone}};
+  orders.unshift(order);
+  localStorage.setItem("nexora-orders",JSON.stringify(orders));
+  cart=[];appliedCoupon="";saveCart();
+  $("checkoutModal").classList.remove("open");closeCart();e.target.reset();
+  $("trackingCode").value=orderId;
+  $("trackingResult").textContent=`${orderId} — Order received. This is a local demo order; no supplier or courier has been notified.`;
+  $("tracking").scrollIntoView({behavior:"smooth"});
+  showToast("Demo order placed: "+orderId);
+});
+$("trackingForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const id=$("trackingCode").value.trim().toUpperCase();
+  const order=orders.find(o=>o.id===id);
+  $("trackingResult").textContent=order ? `${order.id} — ${order.status}. Total: ${money(order.total)}. Created: ${new Date(order.createdAt).toLocaleString()}. Demo only; no live courier tracking.` : "Order not found in this browser. Check the ID or use the same browser where you placed the demo order.";
+});
+
+/* INITIALIZATION */
+$("year").textContent=new Date().getFullYear();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
